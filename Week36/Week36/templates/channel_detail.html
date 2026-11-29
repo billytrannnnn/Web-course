@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Kênh {{ channel['Name'] }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('channels') }}" class="back-link">
+  <i class="bi bi-arrow-left"></i> Quay lại danh sách kênh
+</a>
+
+<div class="d-flex align-items-center gap-3 mb-4">
+  <div class="channel-avatar" style="width:72px;height:72px;font-size:1.8rem">
+    {{ channel['Name'][0] }}
+  </div>
+  <div>
+    <h4 style="color:#fff;margin:0">{{ channel['Name'] }}</h4>
+    <div style="color:var(--yt-light);font-size:0.9rem">
+      <i class="bi bi-people-fill me-1"></i>
+      {{ "{:,}".format(channel['SubscriberCount']) }} subscribers
+    </div>
+  </div>
+</div>
+
+<div class="section-header">
+  <h5>🎬 Video của kênh</h5>
+  <small>SQL: SELECT ... FROM Videos v JOIN Channels c ON v.ChannelID = c.ChannelID WHERE v.ChannelID = '{{ channel['ChannelID'] }}'</small>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  {% for v in videos %}
+  <div class="col">
+    <div class="video-card" style="cursor:default">
+      <div class="video-thumbnail">🎬</div>
+      <div class="video-title">{{ v['Title'] }}</div>
+      <div class="video-meta">
+        <span class="badge-views">
+          <i class="bi bi-eye-fill"></i> {{ "{:,}".format(v['ViewerCount']) }}
+        </span>
+        &nbsp;·&nbsp; {{ v['PublishDay'] }}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

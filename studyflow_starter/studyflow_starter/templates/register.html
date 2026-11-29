@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card form-card p-4"><h3>Đăng ký</h3>
+<form method="post">
+  <label class="form-label">Tên đăng nhập</label><input class="form-control mb-3" name="username" required>
+  <label class="form-label">Họ tên</label><input class="form-control mb-3" name="full_name" required>
+  <label class="form-label">Email</label><input class="form-control mb-3" name="email" type="email" required>
+  <label class="form-label">Mật khẩu</label><input class="form-control mb-3" name="password" type="password" required>
+  <button class="btn btn-primary">Đăng ký</button>
+  <a class="ms-2" href="{{ url_for('login') }}">Đăng nhập</a>
+</form></div>
+{% endblock %}

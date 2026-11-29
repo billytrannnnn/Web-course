@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Lịch sử xem – {{ user['UserName'] }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('users') }}" class="back-link">
+  <i class="bi bi-arrow-left"></i> Quay lại danh sách users
+</a>
+
+<div class="section-header">
+  <h5>🕐 Lịch sử xem của {{ user['UserName'] }}</h5>
+  <small>SQL: SELECT ... FROM WatchHistory wh JOIN Videos v ... JOIN Channels c ... WHERE wh.UserID = '{{ user['UserID'] }}'</small>
+</div>
+
+{% if history %}
+  <p style="color:#aaa">{{ history|length }} video đã xem</p>
+  {% for h in history %}
+  <a href="{{ url_for('channel_detail', channel_id=h['ChannelID']) }}" class="history-item">
+    <div class="history-thumb">🎬</div>
+    <div>
+      <div style="font-weight:600;color:#fff">{{ h['Title'] }}</div>
+      <div style="font-size:0.8rem;color:#aaa">
+        {{ h['ChannelName'] }} &nbsp;·&nbsp;
+        <i class="bi bi-clock me-1"></i>{{ h['WatchTime'] }}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+{% else %}
+  <p style="color:#888">Chưa có lịch sử xem.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Danh sách kênh{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h5>📡 Danh sách kênh</h5>
+  <small>SQL: SELECT c.*, COUNT(v.VideoID) AS VideoCount FROM Channels c LEFT JOIN Videos v ... GROUP BY c.ChannelID</small>
+</div>
+
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+  {% for c in channels %}
+  <div class="col">
+    <a href="{{ url_for('channel_detail', channel_id=c['ChannelID']) }}" class="channel-card">
+      <div class="channel-avatar">{{ c['Name'][0] }}</div>
+      <div class="channel-name">{{ c['Name'] }}</div>
+      <div class="channel-sub mt-1">
+        <i class="bi bi-people-fill"></i> {{ "{:,}".format(c['SubscriberCount']) }}
+      </div>
+      <div class="channel-sub">
+        <i class="bi bi-film"></i> {{ c['VideoCount'] }} video
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

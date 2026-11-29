@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4">
+  <h3>{{ subject['subject_name'] }}</h3>
+  <p><strong>Giáo viên:</strong> {{ subject['teacher'] or 'Chưa có' }}</p>
+  <p><strong>Mô tả:</strong> {{ subject['description'] or 'Chưa có' }}</p>
+  <div><a class="btn btn-primary" href="{{ url_for('edit_subject', subject_id=subject['subject_id']) }}">Sửa</a>
+  <a class="btn btn-secondary" href="{{ url_for('subjects') }}">Quay lại</a></div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Môn học của tôi</h3><a class="btn btn-primary" href="{{ url_for('add_subject') }}">+ Thêm môn học</a>
+</div>
+{% if subjects %}
+<table class="table table-bordered bg-white">
+  <thead><tr><th>Tên môn học</th><th>Giáo viên</th><th>Thao tác</th></tr></thead>
+  <tbody>{% for subject in subjects %}
+    <tr><td>{{ subject['subject_name'] }}</td><td>{{ subject['teacher'] or '-' }}</td>
+    <td><a href="{{ url_for('subject_detail', subject_id=subject['subject_id']) }}">Chi tiết</a> |
+        <a href="{{ url_for('edit_subject', subject_id=subject['subject_id']) }}">Sửa</a> |
+        <form class="d-inline" method="post" action="{{ url_for('delete_subject', subject_id=subject['subject_id']) }}" onsubmit="return confirmDelete()">
+          <button class="btn btn-link text-danger p-0">Xóa</button>
+        </form>
+    </td></tr>
+  {% endfor %}</tbody>
+</table>
+{% else %}<p>Bạn chưa có môn học nào.</p>{% endif %}
+{% endblock %}

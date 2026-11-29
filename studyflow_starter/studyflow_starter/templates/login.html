@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card form-card p-4"><h3>Đăng nhập</h3>
+<form method="post">
+  <label class="form-label">Email</label><input class="form-control mb-3" name="email" type="email" required>
+  <label class="form-label">Mật khẩu</label><input class="form-control mb-3" name="password" type="password" required>
+  <button class="btn btn-primary">Đăng nhập</button>
+  <a class="ms-2" href="{{ url_for('register') }}">Đăng ký</a>
+</form></div>
+{% endblock %}

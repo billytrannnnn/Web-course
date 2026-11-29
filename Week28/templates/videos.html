@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Videos</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h1 class="mb-4">Video List</h1>
+
+    <div class="row">
+
+        {% for video in videos %}
+
+        <div class="col-md-4">
+
+            <div class="card shadow mb-4">
+
+                <div class="card-body">
+
+                    <h5>
+                        {{ video.title }}
+
+                        {% if video.views > 10 %}
+                            <span class="badge bg-danger">🔥 Hot</span>
+                        {% endif %}
+
+                    </h5>
+
+                    <p><strong>Channel:</strong> {{ video.channel }}</p>
+
+                    <p><strong>Views:</strong> {{ video.views }}</p>
+
+                    <a href="/videos/{{ video.id }}" class="btn btn-primary">
+                        Watch Video
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

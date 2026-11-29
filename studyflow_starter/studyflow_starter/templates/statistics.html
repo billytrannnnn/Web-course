@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyFlow - Study Statistics</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .stat-title {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .progress {
+            height: 12px;
+            border-radius: 10px;
+        }
+
+        .chart-container {
+            height: 350px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="mb-4">
+        <h2 class="fw-bold">Study Statistics</h2>
+
+        <p class="text-muted">
+            Track your study progress and academic performance.
+        </p>
+    </div>
+
+
+    <!-- Navigation -->
+    <div class="mb-4">
+
+        <a href="{{ url_for('subjects') }}"
+           class="btn btn-outline-primary btn-sm">
+            Subjects
+        </a>
+
+        <a href="{{ url_for('assignments') }}"
+           class="btn btn-outline-primary btn-sm">
+            Assignments
+        </a>
+
+        <a href="{{ url_for('calendar') }}"
+           class="btn btn-outline-primary btn-sm">
+            Calendar
+        </a>
+
+        <a href="{{ url_for('grade_management') }}"
+           class="btn btn-outline-primary btn-sm">
+            Grades
+        </a>
+
+        <a href="{{ url_for('statistics') }}"
+           class="btn btn-primary btn-sm">
+            Statistics
+        </a>
+
+    </div>
+
+
+    <!-- Statistics Cards -->
+    <div class="row g-3 mb-4">
+
+        <!-- Total Assignments -->
+        <div class="col-md-3">
+            <div class="card shadow-sm p-4">
+
+                <p class="stat-title">Total Assignments</p>
+
+                <div class="stat-number">
+                    {{ total }}
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Completed -->
+        <div class="col-md-3">
+            <div class="card shadow-sm p-4">
+
+                <p class="stat-title">Completed</p>
+
+                <div class="stat-number text-success">
+                    {{ completed }}
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Completion Rate -->
+        <div class="col-md-3">
+            <div class="card shadow-sm p-4">
+
+                <p class="stat-title">Completion Rate</p>
+
+                <div class="stat-number text-warning">
+                    {{ progress }}%
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Average Grade -->
+        <div class="col-md-3">
+            <div class="card shadow-sm p-4">
+
+                <p class="stat-title">Average Grade</p>
+
+                <div class="stat-number text-primary">
+                    {{ average }} / 10
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Study Progress -->
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h5 class="fw-bold mb-3">Study Progress</h5>
+
+        <div class="d-flex justify-content-between mb-2">
+
+            <span>Completed Assignments</span>
+
+            <strong>{{ progress }}%</strong>
+
+        </div>
+
+
+        <!-- Progress Bar -->
+        <div class="progress">
+
+            <div class="progress-bar bg-success"
+                 id="progressBar"
+                 data-progress="{{ progress }}"
+                 role="progressbar"
+                 aria-valuenow="{{ progress }}"
+                 aria-valuemin="0"
+                 aria-valuemax="100">
+            </div>
+
+        </div>
+
+
+        <p class="text-muted mt-2 mb-0">
+            {{ completed }} out of {{ total }} assignments completed.
+        </p>
+
+
+        <!-- Assignment Status -->
+        <div class="row mt-3">
+
+            <div class="col-md-4">
+                <p class="text-success">
+                    Completed: {{ completed }}
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <p class="text-warning">
+                    In Progress: {{ in_progress }}
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <p class="text-danger">
+                    Not Started: {{ not_started }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Grade Statistics -->
+    <div class="card shadow-sm p-4">
+
+        <h5 class="fw-bold mb-3">
+            Grade Statistics
+        </h5>
+
+        {% if subject_names %}
+
+            <div class="chart-container">
+
+                <canvas
+                    id="gradeChart"
+                    data-labels='{{ subject_names | tojson }}'
+                    data-scores='{{ subject_scores | tojson }}'>
+                </canvas>
+
+            </div>
+
+        {% else %}
+
+            <p class="text-muted text-center py-5">
+                No grade data available.
+                Please add grades first.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- JavaScript -->
+<script>
+
+    // Study Progress Bar
+    const progressBar = document.getElementById('progressBar');
+
+    if (progressBar) {
+        progressBar.style.width =
+            progressBar.dataset.progress + '%';
+    }
+
+
+    // Get Chart Element
+    const chart = document.getElementById('gradeChart');
+
+
+    // Create Grade Chart
+    if (chart) {
+
+        const subjectNames = JSON.parse(chart.dataset.labels);
+        const subjectScores = JSON.parse(chart.dataset.scores);
+
+        new Chart(chart, {
+
+            type: 'bar',
+
+            data: {
+
+                labels: subjectNames,
+
+                datasets: [{
+
+                    label: 'Average Grade',
+
+                    data: subjectScores,
+
+                    backgroundColor: '#4e73df',
+
+                    borderRadius: 5
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        max: 10,
+
+                        ticks: {
+                            stepSize: 1
+                        },
+
+                        title: {
+                            display: true,
+                            text: 'Score'
+                        }
+
+                    },
+
+                    x: {
+
+                        title: {
+                            display: true,
+                            text: 'Subjects'
+                        }
+
+                    }
+
+                },
+
+                plugins: {
+
+                    legend: {
+                        display: true
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

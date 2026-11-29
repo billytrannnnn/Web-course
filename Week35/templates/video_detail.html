@@ -1,0 +1,47 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3 class="mb-3">
+      {{ video.title }} {% if video.views > 10000 %}
+      <span class="badge bg-danger ms-2">🔥 Hot</span>
+      {% endif %}
+    </h3>
+
+    <p><strong>Channel:</strong> {{ video.channel }}</p>
+
+    <p>👁 Views: {{ video.views }}</p>
+
+    <p>👍 Likes: {{ video.likes }}</p>
+
+    <p>👎 Dislikes: {{ video.dislikes }}</p>
+
+    <form method="post" class="mb-3">
+      <button
+        name="action"
+        value="like"
+        class="btn btn-danger me-2 btn-sm"
+        {%
+        if
+        video.liked
+        %}disabled{%
+        endif
+        %}
+      >
+        👍 Like
+      </button>
+
+      <button
+        name="action"
+        value="dislike"
+        class="btn btn-outline-danger btn-sm"
+      >
+        👎 Dislike
+      </button>
+    </form>
+
+    <a href="/videos" class="btn btn-outline-dark btn-sm"> Back to Videos </a>
+  </div>
+</div>
+
+{% endblock %}

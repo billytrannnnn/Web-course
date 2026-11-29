@@ -1,0 +1,75 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>My Assignments</h2>
+
+    <a href="/assignments/add" class="btn btn-primary">
+        + Add Assignment
+    </a>
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-primary">
+        <tr>
+            <th>Title</th>
+            <th>Subject</th>
+            <th>Deadline</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for item in assignments %}
+
+        <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.subject_name }}</td>
+            <td>{{ item.due_date }}</td>
+            <td>{{ item.priority }}</td>
+            <td>{{ item.status }}</td>
+
+            <td>
+                <a href="/assignments/{{ item.assignment_id }}/edit"
+                   class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <form method="POST"
+                      action="/assignments/{{ item.assignment_id }}/delete"
+                      class="d-inline"
+                      onsubmit="return confirmDelete()">
+
+                    <button class="btn btn-danger btn-sm">
+                        Delete
+                    </button>
+
+                </form>
+            </td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="6" class="text-center">
+                No assignments found.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

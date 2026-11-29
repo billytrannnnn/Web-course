@@ -1,0 +1,87 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ 'Edit Assignment' if assignment else 'Add Assignment' }}</h2>
+
+<div class="form-box">
+
+    <form method="POST">
+
+        <label>Assignment Title</label>
+        <input type="text" name="title"
+               class="form-control mb-3"
+               value="{{ assignment.title if assignment else '' }}"
+               required>
+
+        <label>Subject</label>
+        <select name="subject_id" class="form-select mb-3" required>
+
+            <option value="">Select Subject</option>
+
+            {% for subject in subjects %}
+
+            <option value="{{ subject.subject_id }}"
+                {% if assignment and assignment.subject_id == subject.subject_id %}
+                    selected
+                {% endif %}>
+                {{ subject.subject_name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Description</label>
+        <textarea name="description"
+                  class="form-control mb-3">{{ assignment.description if assignment else '' }}</textarea>
+
+        <label>Deadline</label>
+        <input type="datetime-local" name="due_date"
+               class="form-control mb-3"
+               value="{{ assignment.due_date if assignment else '' }}">
+
+        <label>Priority</label>
+        <select name="priority" class="form-select mb-3">
+
+            {% for p in ['Low', 'Medium', 'High'] %}
+            <option value="{{ p }}"
+                {% if assignment and assignment.priority == p %}
+                    selected
+                {% elif not assignment and p == 'Medium' %}
+                    selected
+                {% endif %}>
+                {{ p }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Status</label>
+        <select name="status" class="form-select mb-3">
+
+            {% for s in ['Not Started', 'In Progress', 'Completed'] %}
+            <option value="{{ s }}"
+                {% if assignment and assignment.status == s %}
+                    selected
+                {% elif not assignment and s == 'Not Started' %}
+                    selected
+                {% endif %}>
+                {{ s }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <button class="btn btn-primary">Save</button>
+
+        <a href="/assignments" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

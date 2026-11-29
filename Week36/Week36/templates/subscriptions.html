@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Kênh đăng ký – {{ user['UserName'] }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('users') }}" class="back-link">
+  <i class="bi bi-arrow-left"></i> Quay lại danh sách users
+</a>
+
+<div class="section-header">
+  <h5>🔔 Kênh đã đăng ký của {{ user['UserName'] }}</h5>
+  <small>SQL: SELECT c.* FROM Subscriptions s JOIN Channels c ON s.ChannelID = c.ChannelID WHERE s.UserID = '{{ user['UserID'] }}'</small>
+</div>
+
+{% if subs %}
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+  {% for s in subs %}
+  <div class="col">
+    <a href="{{ url_for('channel_detail', channel_id=s['ChannelID']) }}" class="channel-card">
+      <div class="channel-avatar">{{ s['Name'][0] }}</div>
+      <div class="channel-name">{{ s['Name'] }}</div>
+      <div class="channel-sub mt-1">
+        <i class="bi bi-people-fill"></i> {{ "{:,}".format(s['SubscriberCount']) }}
+      </div>
+      <div class="channel-sub" style="font-size:0.75rem">
+        Đăng ký: {{ s['SubscriberDate'] }}
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+  <p style="color:#888">Chưa đăng ký kênh nào.</p>
+{% endif %}
+{% endblock %}

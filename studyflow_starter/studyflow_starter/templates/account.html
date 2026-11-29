@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card form-card p-4"><h3>Tài khoản của tôi</h3>
+<form method="post">
+  <label class="form-label">Tên đăng nhập</label><input class="form-control mb-3" name="username" value="{{ user['username'] }}" required>
+  <label class="form-label">Họ tên</label><input class="form-control mb-3" name="full_name" value="{{ user['full_name'] }}" required>
+  <label class="form-label">Email</label><input class="form-control mb-3" name="email" type="email" value="{{ user['email'] }}" required>
+  <label class="form-label">Mật khẩu mới (để trống nếu không đổi)</label><input class="form-control mb-3" name="password" type="password">
+  <button class="btn btn-primary">Lưu thay đổi</button>
+</form></div>
+{% endblock %}

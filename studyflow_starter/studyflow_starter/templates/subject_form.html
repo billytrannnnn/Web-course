@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card form-card p-4">
+<h3>{{ 'Sửa môn học' if subject else 'Thêm môn học' }}</h3>
+<form method="post">
+  <label class="form-label">Tên môn học</label>
+  <input class="form-control mb-3" name="subject_name" value="{{ subject['subject_name'] if subject else '' }}" required>
+  <label class="form-label">Giáo viên</label>
+  <input class="form-control mb-3" name="teacher" value="{{ subject['teacher'] or '' if subject else '' }}">
+  <label class="form-label">Mô tả</label>
+  <textarea class="form-control mb-3" name="description" rows="4">{{ subject['description'] or '' if subject else '' }}</textarea>
+  <button class="btn btn-primary">Lưu</button>
+  <a class="btn btn-secondary" href="{{ url_for('subjects') }}">Hủy</a>
+</form></div>
+{% endblock %}
